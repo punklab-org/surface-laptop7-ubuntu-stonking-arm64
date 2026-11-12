@@ -406,7 +406,8 @@ static int spi_hid_process_input_report(struct spi_hid *shid,
 		if (!completion_done(&shid->output_done))
 			complete(&shid->output_done);
 		else if (!shid->hid)
-			schedule_work(&shid->create_device_work);
+			/* Fetch both descriptors before registering HID. */
+			schedule_work(&shid->reset_work);
 		else
 			schedule_work(&shid->refresh_device_work);
 		return 0;
@@ -1110,7 +1111,7 @@ static int spi_hid_resume(struct device *dev)
 		spi_hid_power_down(shid);
 		goto out;
 	}
-	msleep(2000);
+	msleep(500); /* Experimental resume settling delay. */
 
 	shid->attempts = 0;
 	shid->bus_error_count = 0;
@@ -1221,4 +1222,4 @@ module_spi_driver(spi_hid_driver);
 MODULE_DESCRIPTION("HID over SPI (HIDSPI v3) QSPI transport driver");
 MODULE_LICENSE("GPL");
 
-MODULE_VERSION("surface-pm-test1");
+MODULE_VERSION("surface-pm-test3");

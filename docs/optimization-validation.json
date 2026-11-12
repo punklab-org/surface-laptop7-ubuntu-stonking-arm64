@@ -1,0 +1,37 @@
+{
+  "tested_on": "2026-11-12",
+  "device": "Surface Laptop 7 13.8-inch, Romulus13, X1P64100",
+  "os": "Ubuntu 26.10 ARM64",
+  "kernel": "7.3.0-31-qcom-x1e",
+  "source_package": "linux-qcom-x1e 7.3.0-31.31",
+  "spi_hid_version": "surface-pm-test3",
+  "pmic_glink_version": "surface-pmic-defer-test1",
+  "sleep_mode": "deep",
+  "inhibitor_delay_limit_seconds": 5,
+  "optional_disabled_dt_node": "/soc@0/pcie@1bd0000",
+  "usb_c_hdmi": {
+    "external_video": "user-verified",
+    "monitor_audio": "user-verified",
+    "suspend_resume": "user-verified",
+    "adapter_monitor_resolution_refresh": "not recorded"
+  },
+  "test3_recorded_resume_callbacks_ms": [
+    917.858,
+    917.908
+  ],
+  "validation_scope": "single machine; limited cycles; not a universal stability guarantee",
+  "iso_rebuilt_by_this_update": false,
+  "source_hashes": {
+    "kernel/modules/spi-hid/spi-hid-core.c": {
+      "previous_sha256": "85848508f5afe7a085454d030c1882299249a2c3fa756e3434f8bf52da249b79",
+      "new_sha256": "98b06cf4729fa118c96818f102cd24389eea0e0108a6ee0c0ca7f646efb6a610"
+    },
+    "kernel/modules/spi-hid/spi-hid-core.h": {
+      "previous_sha256": "0fd3c65fc6d564467c7043849098931c0ebae2367036485df2cf1dd9457def7d",
+      "new_sha256": "0fd3c65fc6d564467c7043849098931c0ebae2367036485df2cf1dd9457def7d"
+    },
+    "kernel/modules/pmic-glink/pmic_glink.c": {
+      "new_sha256": "214ec571e552ae13fcae9917fa29ef83723faa1f06c6e3dffdacf1d0f5dda385"
+    }
+  }
+}

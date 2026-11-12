@@ -1,0 +1,18 @@
+--- a/drivers/soc/qcom/pmic_glink.c
++++ b/drivers/soc/qcom/pmic_glink.c
+@@ -250,7 +250,8 @@
+ 	guard(mutex)(&__pmic_glink_lock);
+ 	pg = __pmic_glink;
+ 	if (!pg)
+-		return dev_err_probe(&rpdev->dev, -ENODEV, "no pmic_glink device to attach to\n");
++		return dev_err_probe(&rpdev->dev, -EPROBE_DEFER,
++				     "no pmic_glink device to attach to\n");
+ 
+ 	dev_set_drvdata(&rpdev->dev, pg);
+ 	pg->pdr_available = rpdev->id.driver_data;
+@@ -447,3 +448,5 @@
+ 
+ MODULE_DESCRIPTION("Qualcomm PMIC GLINK driver");
+ MODULE_LICENSE("GPL");
++
++MODULE_VERSION("surface-pmic-defer-test1");

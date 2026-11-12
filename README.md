@@ -153,3 +153,20 @@ Low-light webcam noise remains. No battery-life guarantee is made: short balance
 
 Custom modules are tied to this kernel. DKMS and automatic custom-initramfs rebuilding are not configured. Test future kernels separately and keep a working fallback.
 
+<!-- surface-resume-optimizations-2026-11 -->
+## November 2026: resume optimizations and external display validation
+
+The tested Surface Laptop 7 13.8-inch configuration now uses SPI-HID
+`surface-pm-test3` and PMIC `surface-pmic-defer-test1`. Touchpad recovery,
+battery reporting and faster login-screen appearance were verified locally.
+USB-C to HDMI external video, monitor audio and suspend/resume were also
+reported working with the tested adapter and monitor.
+
+The optional PCIe3 Device Tree change and logind delay setting are documented
+with their machine-specific scope, recovery steps and remaining issues.
+Existing ISO downloads have not been rebuilt by this source update.
+
+- [Detailed changes, validation and limitations](docs/surface-resume-optimizations.md)
+- [Touchpad driver history](docs/touchpad-suspend-resume.md)
+- [Recorded validation metadata](docs/optimization-validation.json)
+- Build only: `bash scripts/14-build-resume-modules.sh`
