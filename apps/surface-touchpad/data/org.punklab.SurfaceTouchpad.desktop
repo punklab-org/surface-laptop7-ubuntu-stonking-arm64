@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Surface Touchpad
+Comment=Regola e calibra il touchpad Surface gestito da IPTSD
+Exec=surface-touchpad
+Icon=org.punklab.SurfaceTouchpad
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;
+Keywords=touchpad;surface;iptsd;calibrazione;
+StartupNotify=true

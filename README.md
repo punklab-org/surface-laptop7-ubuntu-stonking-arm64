@@ -186,3 +186,5 @@ firmware and separately licensed components retain their existing terms.
 See [LICENSE](LICENSE) for the full GPLv2 text and
 [LICENSING.md](LICENSING.md) for scope, component-specific terms and attribution.
 The root license does not relicense every component of a Linux ISO.
+
+![Ubuntu 26.10 su Surface Laptop 7](assets/Ubuntu-26-10-Surface.png)
