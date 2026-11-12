@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<!-- Copyright (C) 2026 Francesco Pungitore / PunkLab -->
 # Surface Laptop 7 touchpad suspend/resume
 
 The original bundled driver stopped responding after suspend. Test1 introduced

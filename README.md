@@ -170,3 +170,15 @@ Existing ISO downloads have not been rebuilt by this source update.
 - [Touchpad driver history](docs/touchpad-suspend-resume.md)
 - [Recorded validation metadata](docs/optimization-validation.json)
 - Build only: `bash scripts/14-build-resume-modules.sh`
+
+<!-- punklab-licensing-gpl2-only -->
+## License
+
+Original PunkLab integration code and documentation by Francesco Pungitore /
+PunkLab are licensed under **GNU GPL version 2 only (`GPL-2.0-only`)**, except
+where explicitly stated otherwise. Third-party drivers, vendored software,
+firmware and separately licensed components retain their existing terms.
+
+See [LICENSE](LICENSE) for the full GPLv2 text and
+[LICENSING.md](LICENSING.md) for scope, component-specific terms and attribution.
+The root license does not relicense every component of a Linux ISO.

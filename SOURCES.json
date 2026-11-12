@@ -24,5 +24,11 @@
   },
   "validation": "Shell and embedded Python syntax; patch application checked. Not built or run end to end on ARM64 here.",
   "package_language": "en",
-  "translation_note": "English documentation, procedural comments, messages and display labels; upstream sources and patches retain original identifiers and notices."
+  "translation_note": "English documentation, procedural comments, messages and display labels; upstream sources and patches retain original identifiers and notices.",
+  "project_licensing": {
+    "original_maintainer_contributions": "GPL-2.0-only",
+    "copyright": "Copyright (C) 2026 Francesco Pungitore / PunkLab",
+    "scope_document": "LICENSING.md",
+    "third_party_terms": "Existing component licenses and notices retained; no blanket relicensing."
+  }
 }

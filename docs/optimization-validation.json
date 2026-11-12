@@ -33,5 +33,10 @@
     "kernel/modules/pmic-glink/pmic_glink.c": {
       "new_sha256": "214ec571e552ae13fcae9917fa29ef83723faa1f06c6e3dffdacf1d0f5dda385"
     }
+  },
+  "licensing": {
+    "original_document": "GPL-2.0-only",
+    "copyright": "Copyright (C) 2026 Francesco Pungitore / PunkLab",
+    "third_party_source_terms": "Retained; see LICENSING.md."
   }
 }
