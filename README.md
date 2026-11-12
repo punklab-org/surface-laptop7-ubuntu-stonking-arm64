@@ -50,7 +50,11 @@ support for other models or kernel versions has not been verified.
 | Suspend and resume | ✅ Working | Suspend and wake-up tested |
 | USB wireless mouse | ✅ Working | Immediate response to movement |
 | IR camera / face recognition | ⚪ Not tested | Functionality not verified |
-| External docks and monitors | ⚪ Not tested | Functionality not verified |
+| External docks and monitors | ✅ Working | External monitor via USB-C to HDMI tested: video, audio and suspend/resume working. Dock-specific features not separately tested. |
+
+Results refer to the tested Surface Laptop 7 13.8-inch configuration,
+running Ubuntu 26.10 ARM64 with kernel 7.3.0-31-qcom-x1e.
+Other adapters, docks and hardware variants may behave differently.
 
 **Tested configuration:** Surface Laptop 7 13.8-inch, Snapdragon X Plus
 X1P-64-100, Ubuntu 26.10 ARM64, kernel `7.3.0-31-qcom-x1e`,
