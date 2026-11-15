@@ -67,6 +67,7 @@ guarantee of compatibility with other hardware or kernel versions.
 
 ## Documentation
 
+- [Complete Italian Ubuntu peripheral guide](docs/Guida_completa_Ubuntu_Surface_Laptop_7.html): 26 chapters and two appendices, including the original scripts, recovery notes and the experimental IR results. Download and open the HTML locally. Original guide text is licensed under GPL-2.0-only; embedded third-party material retains its own terms.
 - [Complete post-installation guide](docs/GUIDE_EN.md)
 - [Printable HTML guide with embedded files](docs/post-install-guide.html): download and open locally in a browser.
 - [Validation report and limitations](docs/VALIDATION.md)

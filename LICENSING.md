@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only -->
-<!-- Copyright (C) 2026 Francesco Pungitore / PunkLab -->
+<!-- Copyright (C) 2026 Francesco Pungitore / PunkLab.org -->
 # Licensing and attribution
 
 ## Original PunkLab contributions
 
-Copyright (C) 2026 Francesco Pungitore / PunkLab.
+Copyright (C) 2026 Francesco Pungitore / PunkLab.org.
 
 The original integration code and documentation contributed by the project
 maintainer are licensed under the GNU General Public License, version 2 only
@@ -14,6 +14,7 @@ does not claim ownership of or relicense third-party material.
 
 In particular, this notice explicitly covers:
 
+- the original text and arrangement of `docs/Guida_completa_Ubuntu_Surface_Laptop_7.html`, which includes the full GPLv2 text and preserves the terms of reproduced third-party material;
 - `scripts/14-build-resume-modules.sh`;
 - `docs/surface-resume-optimizations.md`;
 - the maintainer's original text in `docs/touchpad-suspend-resume.md` and `README.md`;
