@@ -180,7 +180,7 @@ Existing ISO downloads have not been rebuilt by this source update.
 ## License
 
 Original PunkLab integration code and documentation by Francesco Pungitore /
-PunkLab are licensed under **GNU GPL version 2 only (`GPL-2.0-only`)**, except
+PunkLab.org are licensed under **GNU GPL version 2 only (`GPL-2.0-only`)**, except
 where explicitly stated otherwise. Third-party drivers, vendored software,
 firmware and separately licensed components retain their existing terms.
 
