@@ -30,5 +30,17 @@
     "copyright": "Copyright (C) 2026 Francesco Pungitore / PunkLab",
     "scope_document": "LICENSING.md",
     "third_party_terms": "Existing component licenses and notices retained; no blanket relicensing."
+  },
+  "december_2026_update": {
+    "date": "2026-12-13",
+    "experiment": "experiments/touchpad-powerreset-test7",
+    "module_version": "surface-pm-split-test7",
+    "base": "Surface-Touchpad-Test4; original Microsoft/community attribution retained",
+    "reference_comparison": {
+      "url": "https://github.com/orvitpng/nix1e",
+      "commit": "b274dd722fb1797a369ffab34a05b28cf0401a94"
+    },
+    "validation": "User reported native build, boot and short/longer resume; duration/cycle count not recorded. Repository update checked syntactically; no full ARM64 rebuild here.",
+    "status_document": "docs/optimizations-2026-12.md"
   }
 }

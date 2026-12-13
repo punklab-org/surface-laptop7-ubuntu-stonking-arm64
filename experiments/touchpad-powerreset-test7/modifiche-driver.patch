@@ -1,0 +1,225 @@
+--- Test4/spi-hid-core.c
++++ Test7/spi-hid-core.c
+@@ -17,7 +17,6 @@
+ #include <linux/wait.h>
+ #include <linux/err.h>
+ #include <linux/io.h>
+-#include <linux/pm_runtime.h>
+ #include <linux/pm.h>
+ #include <linux/string.h>
+ #include <linux/kernel.h>
+@@ -618,8 +617,10 @@
+ success:
+ 	mutex_unlock(&shid->lock);
+ 
+-	if (!shid->hid)
+-		spi_hid_create_device(shid);
++	if (!shid->hid) {
++		ret = spi_hid_create_device(shid);
++		dev_info(dev, "Surface PM Test7: descriptor exchange and HID re-probe result=%d\n", ret);
++	}
+ }
+ 
+ static int spi_hid_create_device(struct spi_hid *shid)
+@@ -930,6 +931,34 @@
+ 	NULL
+ };
+ 
++/* Refuse the old DT: pinctrl must not drive the regulator's GPIO65. */
++static int spi_hid_validate_split_reset(struct device *dev)
++{
++	struct device_node *state;
++	const char *pin;
++	int i, ret;
++
++	if (!dev->of_node)
++		return -EINVAL;
++	for (i = 0; i < 2; i++) {
++		state = of_parse_phandle(dev->of_node,
++				 i ? "pinctrl-1" : "pinctrl-0", 0);
++		if (!state)
++			return -EINVAL;
++		ret = of_property_count_strings(state, "pins");
++		if (ret == 1)
++			ret = of_property_read_string(state, "pins", &pin);
++		else
++			ret = -EINVAL;
++		if (!ret && strcmp(pin, "gpio120"))
++			ret = -EINVAL;
++		of_node_put(state);
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++
+ static int spi_hid_probe(struct spi_device *spi)
+ {
+ 	struct device *dev = &spi->dev;
+@@ -946,6 +975,11 @@
+ 	if (!shid)
+ 		return -ENOMEM;
+ 
++	ret = spi_hid_validate_split_reset(dev);
++	if (ret)
++		return dev_err_probe(dev, ret,
++			"Surface PM Test7: requires reset-only GPIO120 DT\n");
++
+ 	shid->spi = spi;
+ 	shid->power_state = SPI_HID_POWER_MODE_ACTIVE;
+ 	spi_set_drvdata(spi, shid);
+@@ -993,13 +1027,11 @@
+ 	INIT_WORK(&shid->create_device_work, spi_hid_create_device_work);
+ 	INIT_WORK(&shid->refresh_device_work, spi_hid_refresh_device_work);
+ 
+-	shid->supply = devm_regulator_get_optional(dev, "vdd");
++	shid->supply = devm_regulator_get(dev, "vdd");
+ 	if (IS_ERR(shid->supply)) {
+-		if (PTR_ERR(shid->supply) == -EPROBE_DEFER) {
+-			ret = -EPROBE_DEFER;
+-			goto err_sysfs;
+-		}
+-		shid->supply = NULL;
++		ret = dev_err_probe(dev, PTR_ERR(shid->supply),
++				    "Surface PM Test7: vdd regulator unavailable\n");
++		goto err_sysfs;
+ 	}
+ 
+ 	shid->pinctrl = devm_pinctrl_get(dev);
+@@ -1030,42 +1062,38 @@
+ 	if (IS_ERR(shid->pinctrl_sleep))
+ 		shid->pinctrl_sleep = shid->pinctrl_reset;
+ 
+-	irqflags = irq_get_trigger_type(spi->irq) | IRQF_ONESHOT;
++	irqflags = irq_get_trigger_type(spi->irq) | IRQF_ONESHOT | IRQF_NO_AUTOEN;
+ 	ret = request_threaded_irq(spi->irq, NULL, spi_hid_irq_thread,
+ 				   irqflags, dev_name(&spi->dev), shid);
+ 	if (ret) {
+ 		dev_err(dev, "request_threaded_irq failed: %d\n", ret);
+ 		goto err_sysfs;
+ 	}
+-	disable_irq(spi->irq);
+ 	shid->irq_enabled = false;
+ 
+-	pm_runtime_enable(dev->parent);
+-	ret = pm_runtime_get_sync(dev->parent);
+-	if (ret < 0) {
+-		dev_warn(dev, "SPI ctrl PM get failed: %d\n", ret);
+-		pm_runtime_put_noidle(dev->parent);
+-	}
+-
+-	/*
+-	 * Bring-up: hold the device in reset (power off, reset asserted)
+-	 * for a few ms, then deassert reset and enable the regulator. The
+-	 * 2 s settle gives the touchpad firmware time to boot before we
+-	 * arm the IRQ and start talking to it.
+-	 */
+-	pinctrl_select_state(shid->pinctrl, shid->pinctrl_reset);
++	/* SPI core/controller own runtime PM. Do not enable PM on their behalf. */
++	ret = pinctrl_select_state(shid->pinctrl, shid->pinctrl_reset);
++	if (ret)
++		goto err_irq;
+ 	msleep(SPI_HID_RESET_ASSERT_MS);
+-	pinctrl_select_state(shid->pinctrl, shid->pinctrl_active);
+-	spi_hid_power_up(shid);
+-	msleep(2000);
+-
+-	pm_runtime_put(dev->parent);
+-
++	ret = spi_hid_power_up(shid);
++	if (ret)
++		goto err_irq;
++	/* regulator startup-delay-us is honored by regulator_enable(). */
++	ret = pinctrl_select_state(shid->pinctrl, shid->pinctrl_active);
++	if (ret)
++		goto err_power;
++	msleep(1000);
++	WRITE_ONCE(shid->irq_enabled, true);
+ 	enable_irq(spi->irq);
+-	shid->irq_enabled = true;
+-
++	dev_info(dev, "Surface PM Test7: split power/reset initialized\n");
+ 	return 0;
+ 
++err_power:
++	spi_hid_power_down(shid);
++err_irq:
++	free_irq(spi->irq, shid);
++
+ err_sysfs:
+ 	sysfs_remove_files(&dev->kobj, spi_hid_attributes);
+ err_free:
+@@ -1105,25 +1133,19 @@
+ 	struct spi_hid *shid = dev_get_drvdata(dev);
+ 	int ret;
+ 
+-	/* The parent controller resumes before its SPI child. */
+-	ret = pm_runtime_resume_and_get(dev->parent);
+-	if (ret < 0)
+-		return ret;
+-
+ 	ret = pinctrl_select_state(shid->pinctrl, shid->pinctrl_reset);
+ 	if (ret)
+-		goto out;
++		return ret;
+ 	msleep(SPI_HID_RESET_ASSERT_MS);
+-
+ 	ret = spi_hid_power_up(shid);
+ 	if (ret)
+-		goto out;
++		return ret;
+ 	ret = pinctrl_select_state(shid->pinctrl, shid->pinctrl_active);
+ 	if (ret) {
+ 		spi_hid_power_down(shid);
+-		goto out;
++		return ret;
+ 	}
+-	msleep(500); /* Experimental resume settling delay. */
++	msleep(1000);
+ 
+ 	shid->attempts = 0;
+ 	shid->bus_error_count = 0;
+@@ -1134,13 +1156,9 @@
+ 	shid->desc.max_input_length = SPI_HID_MAX_INPUT_LEN;
+ 	shid->power_state = SPI_HID_POWER_MODE_ACTIVE;
+ 	complete_all(&shid->output_done);
+-
+-	/* Do not register a new HID child while device resume is in progress. */
+ 	shid->resume_pending = true;
+-	dev_info(dev, "Surface PM: hardware restarted; HID re-probe pending\n");
+-out:
+-	pm_runtime_put(dev->parent);
+-	return ret;
++	dev_info(dev, "Surface PM Test7: power/reset complete; HID handshake pending\n");
++	return 0;
+ }
+ 
+ static int spi_hid_suspend(struct device *dev)
+@@ -1155,11 +1173,11 @@
+ 		/* A failing suspend callback is not followed by its own resume. */
+ 		recovery = spi_hid_resume(dev);
+ 		if (recovery)
+-			dev_err(dev, "Surface PM: suspend rollback failed: %d\n",
++			dev_err(dev, "Surface PM Test7: suspend rollback failed: %d\n",
+ 				recovery);
+ 		return ret;
+ 	}
+-	dev_info(dev, "Surface PM: touchpad quiesced for suspend\n");
++	dev_info(dev, "Surface PM Test7: reset asserted and regulator reference released\n");
+ 	return 0;
+ }
+ 
+@@ -1178,6 +1196,7 @@
+ 	 * iptsd must reopen hidraw and reselect the device's heatmap mode.
+ 	 * The normal descriptor request path supplies the new HID identity.
+ 	 */
++	dev_info(dev, "Surface PM Test7: complete; scheduling descriptor handshake and HID re-probe\n");
+ 	schedule_work(&shid->reset_work);
+ }
+ 
+@@ -1234,4 +1253,4 @@
+ MODULE_DESCRIPTION("HID over SPI (HIDSPI v3) QSPI transport driver");
+ MODULE_LICENSE("GPL");
+ 
+-MODULE_VERSION("surface-hid-feature-test4");
++MODULE_VERSION("surface-pm-split-test7");

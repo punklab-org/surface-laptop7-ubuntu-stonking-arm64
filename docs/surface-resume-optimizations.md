@@ -2,6 +2,8 @@
 <!-- Copyright (C) 2026 Francesco Pungitore / PunkLab -->
 # Surface Laptop 7: resume optimizations and hardware validation
 
+> December update: later use exposed intermittent freezes. See [Test7](../experiments/touchpad-powerreset-test7/README.md) and [current status](optimizations-2026-12.md). The Test3 results below are historical.
+
 ## Tested configuration
 
 - Microsoft Surface Laptop 7, 13.8-inch, Romulus13.

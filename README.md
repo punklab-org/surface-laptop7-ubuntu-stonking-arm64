@@ -12,6 +12,16 @@ This material is provided **“as is”, without warranties**, and is intended o
 
 The underlying fixes were tested on one Surface during 31 October–1 November 2026. **The assembled scripts are new: syntax and patch application were checked, but the scripts have not been tested end to end on a fresh ARM64 installation.** This is not a universal or one-click installer. Stop at each checkpoint and reboot where required.
 
+## December 2026 stability update
+
+**Touchpad suspend/resume remained intermittent with the earlier bundled driver.**
+The separately tested [Test7 power/reset experiment](experiments/touchpad-powerreset-test7/README.md)
+now has user-confirmed boot and successful short/longer resume on one Romulus13.
+It requires its matching DTB; the historical main installation flow is unchanged.
+Read the [current configuration and unresolved issues](docs/optimizations-2026-12.md)
+for CPU frequency, sleep mode, battery, USB and graphics. Do not interpret the
+historical working-feature table below as a guarantee of long-term stability.
+
 ## Project overview
 
 Post-installation guide and community workarounds for Ubuntu 26.10
@@ -47,7 +57,7 @@ support for other models or kernel versions has not been verified.
 | Built-in speakers | ✅ Working | Audio works after reboot |
 | Built-in microphone | ✅ Working | Recording tested |
 | Battery and AC adapter | ✅ Working | Charging/discharging status detected |
-| Suspend and resume | ✅ Working | Suspend and wake-up tested |
+| Suspend and resume | ⚠️ Limited validation | Earlier intermittent touchpad freezes; Test7 resume reported working, further testing needed |
 | USB wireless mouse | ✅ Working | Immediate response to movement |
 | IR camera / face recognition | ⚪ Not tested | Functionality not verified |
 | External docks and monitors | ✅ Working | External monitor via USB-C to HDMI tested: video, audio and suspend/resume working. Dock-specific features not separately tested. |
